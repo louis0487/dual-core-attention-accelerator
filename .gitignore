@@ -44,6 +44,11 @@ scheduling_file.cts*
 streamOut.map
 fp_check.txt
 pin_check.txt
+# checkDesign -all writes a whole folder of reports (cell lists, instance names),
+# and the CTS report/check dumps carry cell names, per-stage delays and coordinates.
+checkDesign/
+*.chk.tcl
+*_cts_*.txt
 # NOTE: do NOT add bare *.txt here - qdata.txt / kdata.txt / norm*.txt / vdata.txt
 # are the course-supplied input vectors the testbench reads.
 
