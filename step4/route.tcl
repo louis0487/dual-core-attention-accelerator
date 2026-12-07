@@ -17,4 +17,5 @@ extractRC
 # Post-route timing optimization
 setAnalysisMode -analysisType onChipVariation -cppr both
 optDesign -postRoute -setup -hold
-saveDesign ${design}_route.enc
+optDesign -postRoute -drv
+saveDesign ${design}_route_final.enc

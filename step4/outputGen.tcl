@@ -8,7 +8,8 @@ foreach f $macro_gds {
     }
 }
 streamOut ${design}.gds2 -merge $macro_gds
-write_lef_abstract ${design}.lef
+verifyProcessAntenna -report ${design}_final_antt.rpt
+write_lef_abstract -specifyTopLayer 6 -stripePin -noCutObs -PGpinLayers {M6} -portForEachStripePin ${design}.lef
 defOut -netlist -routing ${design}.def
 saveNetlist ${design}.pnr.v -excludeCellDef {sram_w16_sram_bit64 sram_w16_sram_bit160}
 
