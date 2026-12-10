@@ -22,33 +22,51 @@ setPinAssignMode -pinEditInBatch true
 # out[159:0] on the bottom edge at the 4 um pitch of psum_mem's Q pins. Both
 # groups are centred on x = 355, the die centre and the macro centre, so each
 # out[i] sits straight under Q[i].
-set out_pins {}
-for {set i 0} {$i < 160} {incr i} { lappend out_pins "out\[$i\]" }
-editPin -pinWidth 0.1 -pinDepth 0.52 -fixOverlap 1 -unit MICRON -spreadDirection counterclockwise -side Bottom -layer 2 -spreadType center -spacing 4 -pin $out_pins
+set out0_pins {}
+set out1_pins {}
+for {set i 0} {$i < 160} {incr i} { lappend out0_pins "out0\[$i\]" }
+for {set i 0} {$i < 160} {incr i} { lappend out1_pins "out1\[$i\]" }
+editPin -pinWidth 0.1 -pinDepth 0.52 -fixOverlap 1 -unit MICRON -spreadDirection counterclockwise -side Bottom -layer 2 -spreadType start -start {67 0} -spacing 4 -pin $out0_pins
+editPin -pinWidth 0.1 -pinDepth 0.52 -fixOverlap 1 -unit MICRON -spreadDirection counterclockwise -side Bottom -layer 2 -spreadType start -start {817 0} -spacing 4 -pin $out1_pins
+
 
 # mem_in[63:0] drives D on both 64 bit macros. Centre the group on the channel
 # between them, y = 408, which spans 282 to 534, and start it at the end where
 # D[0] sits, so every bit runs the same way into both macros.
-set mem_pins {}
-for {set i 0} {$i < 64} {incr i} { lappend mem_pins "mem_in\[$i\]" }
+set mem0_pins {}
+for {set i 0} {$i < 64} {incr i} { lappend mem0_pins "mem_in0\[$i\]" }
 if {$qk_d0_end eq "top"} {
-    editPin -fixOverlap 1 -unit MICRON -side Left -layer 3 -spacing 4 -spreadType start -start {0 534} -spreadDirection counterclockwise -pin $mem_pins
+    editPin -fixOverlap 1 -unit MICRON -side Left -layer 3 -spacing 4 -spreadType start -start {0 564} -spreadDirection counterclockwise -pin $mem0_pins
 } else {
-    editPin -fixOverlap 1 -unit MICRON -side Left -layer 3 -spacing 4 -spreadType start -start {0 282} -spreadDirection clockwise -pin $mem_pins
+    editPin -fixOverlap 1 -unit MICRON -side Left -layer 3 -spacing 4 -spreadType start -start {0 282} -spreadDirection clockwise -pin $mem0_pins
 }
-
+set mem1_pins {}
+for {set i 0} {$i < 64} {incr i} { lappend mem1_pins "mem_in1\[$i\]" }
+if {$qk_d0_end eq "top"} {
+    editPin -fixOverlap 1 -unit MICRON -side Left -layer 3 -spacing 4 -spreadType start -start {0 566} -spreadDirection counterclockwise -pin $mem1_pins
+} else {
+    editPin -fixOverlap 1 -unit MICRON -side Left -layer 3 -spacing 4 -spreadType start -start {0 282} -spreadDirection clockwise -pin $mem1_pins
+}
 # inst[15:12] is the address of qmem and kmem, and the Stage A critical path
 # starts at the address pin. Keep these four just above mem_in, between the
 # address pins of the two macros.
-set addr_pins {}
-for {set i 12} {$i < 16} {incr i} { lappend addr_pins "inst\[$i\]" }
-editPin -fixOverlap 1 -unit MICRON -side Left -layer 3 -spacing 4 -spreadType start -start {0 538} -spreadDirection clockwise -pin $addr_pins
+set addr0_pins {}
+for {set i 12} {$i < 16} {incr i} { lappend addr0_pins "inst0\[$i\]" }
+editPin -fixOverlap 1 -unit MICRON -side Left -layer 3 -spacing 4 -spreadType start -start {0 568} -spreadDirection clockwise -pin $addr0_pins
+set addr1_pins {}
+for {set i 12} {$i < 16} {incr i} { lappend addr1_pins "inst1\[$i\]" }
+editPin -fixOverlap 1 -unit MICRON -side Left -layer 3 -spacing 4 -spreadType start -start {0 570} -spreadDirection clockwise -pin $addr1_pins
 
 # The rest beside psum_mem, whose address is inst[11:8].
-set ctrl_pins {clk reset}
-for {set i 0} {$i < 20} {incr i} {
-    if {$i < 12 || $i > 15} { lappend ctrl_pins "inst\[$i\]" }
+set ctrl0_pins {clk0 reset0}
+for {set i 0} {$i < 21} {incr i} {
+    if {$i < 12 || $i > 15} { lappend ctrl0_pins "inst0\[$i\]" }
 }
-editPin -fixOverlap 1 -unit MICRON -side Left -layer 3 -spacing 4 -spreadType start -start {0 20} -spreadDirection clockwise -pin $ctrl_pins
+editPin -fixOverlap 1 -unit MICRON -side Left -layer 3 -spacing 4 -spreadType start -start {0 50} -spreadDirection clockwise -pin $ctrl0_pins
+set ctrl1_pins {clk1 reset1}
+for {set i 0} {$i < 21} {incr i} {
+    if {$i < 12 || $i > 15} { lappend ctrl1_pins "inst1\[$i\]" }
+}
+editPin -fixOverlap 1 -unit MICRON -side Left -layer 3 -spacing 4 -spreadType start -start {0 52} -spreadDirection clockwise -pin $ctrl1_pins
 
 setPinAssignMode -pinEditInBatch false

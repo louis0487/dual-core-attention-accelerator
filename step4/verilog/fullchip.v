@@ -23,7 +23,7 @@ wire [bw_psum+3:0] x10_data;
 wire x10_req;
 wire x10_ack;
 
-core #(.bw(bw), .bw_psum(bw_psum), .col(col), .pr(pr)) core_instance0 (
+core  core_instance0 (
       .reset(reset0), 
       .clk(clk0), 
       .mem_in(mem_in0), 
@@ -37,7 +37,7 @@ core #(.bw(bw), .bw_psum(bw_psum), .col(col), .pr(pr)) core_instance0 (
       .rx_ack(x10_ack)
 );
 
-core #(.bw(bw), .bw_psum(bw_psum), .col(col), .pr(pr)) core_instance1 (
+core  core_instance1 (
       .reset(reset1), 
       .clk(clk1), 
       .mem_in(mem_in1), 

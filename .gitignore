@@ -109,3 +109,6 @@ xrun.key
 
 *.mtarpt
 *.checkPlace
+
+# Innovus timing window dumps (tool output, PnR-derived)
+.timing_file_*

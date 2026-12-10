@@ -1,6 +1,6 @@
 # Load design
 set libdir 		$env(COURSE_PDK)
-set design 		"core"
+set design 		"fullchip"
 set netlist 		"./netlist/$design.out.v"
 set sdc 		"./constraints/$design.sdc"
 set best_timing_lib 	"$libdir/lib/tcbn65gplusbc.lib"
@@ -8,7 +8,17 @@ set worst_timing_lib 	"$libdir/lib/tcbn65gpluswc.lib"
 set lef 		"$libdir/lef/tcbn65gplus_8lmT2.lef"
 set best_captbl 	"$libdir/captbl/cln65g+_1p08m+alrdl_top2_cbest.captable"
 set worst_captbl 	"$libdir/captbl/cln65g+_1p08m+alrdl_top2_cworst.captable"
-
+set macrodir          "./subckt"
+set macro_lef         "$macrodir/core.lef"
+set macro_wc          "$macrodir/core_WC.lib"
+set macro_bc          "$macrodir/core_BC.lib"
+foreach f [concat $macro_lef $macro_wc $macro_bc] {
+    if {![file readable $f]} {
+        puts "loadDesignTech_core: ERROR - cannot read $f"
+        puts "loadDesignTech_core: copy the Stage A outputs into $macrodir before running this"
+        return
+    }
+}
 # default settings
 set init_pwr_net "VDD"
 set init_gnd_net "VSS"
@@ -18,11 +28,11 @@ set init_verilog "$netlist"
 set init_design_netlisttype "Verilog"
 set init_design_settop 1
 set init_top_cell "$design"
-set init_lef_file "$lef"
+set init_lef_file "$lef $macro_lef"
 
 # MCMM setup
-create_library_set -name WC_LIB -timing $worst_timing_lib
-create_library_set -name BC_LIB -timing $best_timing_lib
+create_library_set -name WC_LIB -timing "$worst_timing_lib $macro_wc"
+create_library_set -name BC_LIB -timing "$best_timing_lib $macro_bc"
 create_rc_corner -name Cmax -cap_table $worst_captbl -T 125
 create_rc_corner -name Cmin -cap_table $best_captbl -T -40
 create_delay_corner -name WC -library_set WC_LIB -rc_corner Cmax

@@ -1,5 +1,5 @@
 #placement
-setMaxRouteLayer 6 
+setMaxRouteLayer 6
 saveDesign ${design}_floorplan.enc
 setPlaceMode -timingDriven true -reorderScan false -congEffort medium -modulePlan True -placeIOPins false
 setOptMode -effort high -powerEffort high -leakageToDynamicRatio 0.5 -fixFanoutLoad true -restruct true -verbose true
