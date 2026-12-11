@@ -10,12 +10,8 @@
 #   CORE=1 NO_SDF=1 ./run_gui 2>&1 | tee gls_core.log
 # NETLIST defaults to ./netlist/core.out.v in this mode.
 #
-# Without CORE the script runs the mapped fullchip (+define+GLS). That is the
-# step 3 arrangement below; the three-level step 4 run (R4 M5) still has to
-# add the core netlist to it.
+# Without CORE: routed fullchip + subckt/core.pnr.v + SRAM netlists (R4 M5), NO_SDF=1.
 #
-# The fullchip mode expects place-and-route to have written fullchip.pnr.v and
-# fullchip_WC.sdf into this directory.
 # The cell models are referenced where they live, so no foundry file is ever
 # copied into this tree.
 #
@@ -185,6 +181,7 @@ else
 	 -v ./subckt/sram_w16_sram_bit64.pnr.v \
 	 -v ./subckt/sram_w16_sram_bit160.pnr.v \
 	 -v $COURSE_PDK/verilog/tcbn65gplus.v \
+	 -v ./subckt/core.pnr.v \
 	 ./verilog/fullchip_tb.v"
 fi
 
