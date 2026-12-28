@@ -148,6 +148,11 @@ parameter total_cycle = 8;
 // passed, so both transfers are over and both senders are back in S_IDLE.
 parameter XFER_WAIT   = 20;
 
+// Cycles the combinational divider gets, from the psum_mem read edge to the
+// edge that captures sfp_out. Must equal the setup multicycle value in
+// constraints/core.sdc. STA cannot see a mismatch; only a timed GLS can.
+parameter DIV_CYCLES  = 5;
+
 input                       clk;
 output reg                  reset;
 output [20:0]               inst;
@@ -406,7 +411,9 @@ initial begin
     barrier;                               // both transfers of row t are done
 
     cyc; pmem_rd = 1; pmem_wr = 0; norm = 0; pmem_add = t;   // address row t
-    cyc; pmem_rd = 0; div = 1;                                // divide
+    cyc; pmem_rd = 0;
+    idle(DIV_CYCLES - 1);                                    // operands hold still
+    div = 1;                                                 // divide
     cyc; div = 0; norm = 1; pmem_wr = 1; pmem_add = t;        // write back
     // Drop the write right away. The next row starts with a barrier and an
     // exchange that change nothing else, so a write left on would rewrite
